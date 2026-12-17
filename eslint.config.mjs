@@ -1,11 +1,14 @@
 // eslint.config.mjs
+import js from "@eslint/js";
 import eslintPluginImport from "eslint-plugin-import";
 
 export default [
+  js.configs.recommended,
   {
+    files: ["**/*.js"],
     languageOptions: {
       ecmaVersion: 2018,
-      sourceType: "module",
+      sourceType: "commonjs",
       globals: {
         Atomics: "readonly",
         SharedArrayBuffer: "readonly",
@@ -14,14 +17,17 @@ export default [
         _: true,
         async: true,
         User: true,
+        require: "readonly",
+        module: "writable",
+        exports: "writable",
+        __dirname: "readonly",
+        process: "readonly",
+        console: "readonly",
       },
     },
     plugins: {
       import: eslintPluginImport,
     },
-    extends: [
-      "eslint:recommended",
-    ],
     rules: {
       "callback-return": ["error", ["done", "proceed", "next", "onwards", "callback", "cb"]],
       "consistent-return": ["off", { treatUndefinedAsUnspecified: true }],
@@ -49,7 +55,6 @@ export default [
         functions: "ignore",
       }],
       "no-unused-vars": ["error", { vars: "local", args: "none" }],
-      "linebreak-style": ["warn", "windows"],
       "no-dupe-keys": ["error"],
       "no-duplicate-case": ["error"],
       "no-extra-semi": ["warn"],
@@ -91,6 +96,19 @@ export default [
       "no-restricted-syntax": "off",
       "guard-for-in": "off",
       "no-param-reassign": ["error", { props: false }],
+    },
+  },
+  {
+    files: ["test/**/*.js"],
+    languageOptions: {
+      globals: {
+        describe: "readonly",
+        it: "readonly",
+        before: "readonly",
+        after: "readonly",
+        beforeEach: "readonly",
+        afterEach: "readonly",
+      },
     },
   },
 ];
