@@ -178,7 +178,9 @@ i18n.prototype = {
 
   setLocale: function (locale) {
 
-    if (!locale) return;
+    if (!locale) {
+      return;
+    }
 
     let setlocale = locale;
 
